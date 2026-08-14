@@ -1,0 +1,28 @@
+# Личные данные
+config.json
+
+# Кэш и бэкапы скрипта
+cache_*.json
+backup/
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.env
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
