@@ -237,9 +237,18 @@ def merge_all_roles_config(cfg_a, cfg_b):
         if not cat_b:
             merged_cats.append(dict(cat_a))
             continue
-        merged_cat = merge_single_category(cat_a, cat_b)
-        if cat_name in role_names and max_per:
-            merged_cat["hero_ids"] = merged_cat["hero_ids"][:max_per]
+        if cat_name in role_names:
+            # Используем тот же алгоритм смешивания источников (по средней позиции
+            # и приоритету героев, попавших в оба списка), что и для "Top Heroes Pos X",
+            # чтобы топ героев по ролям совпадал в обеих сетках.
+            merged_cat = dict(cat_a)
+            merged_cat["hero_ids"] = merge_hero_lists(
+                cat_a.get("hero_ids", []), cat_b.get("hero_ids", [])
+            )
+            if max_per:
+                merged_cat["hero_ids"] = merged_cat["hero_ids"][:max_per]
+        else:
+            merged_cat = merge_single_category(cat_a, cat_b)
         merged_cats.append(merged_cat)
 
     return {"config_name": cfg_a.get("config_name", ""), "categories": merged_cats}
