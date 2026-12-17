@@ -26,3 +26,10 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Состояние окна
+.gui_state.json
+d2pt_grid.log
+d2pt_grid_*.json
+last_run.json
+.pytest_cache/
